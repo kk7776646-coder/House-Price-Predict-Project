@@ -2,6 +2,16 @@
 
 A machine-learning house-price estimator with a FastAPI backend, a static HTML/CSS/JavaScript frontend, saved model artifacts, and the original training notebook.
 
+## Features
+
+- House price prediction using machine learning
+- Interactive web interface
+- FastAPI backend
+- HTML, CSS, and JavaScript frontend
+- Data preprocessing and feature engineering
+- Trained model integration
+- Responsive user interface
+
 ## Project structure
 
 ```text
@@ -74,6 +84,17 @@ In PowerShell, from the project root:
 ## Technologies
 
 Python, FastAPI, Uvicorn, pandas, NumPy, scikit-learn, joblib, HTML, CSS, JavaScript, and Jupyter Notebook.
+
+## AI-assisted development
+
+AI tools assisted with frontend and backend development, integration, debugging, and code suggestions. The developer integrated and configured the components, tested the application, connected the machine-learning model, and made the final implementation decisions.
+
+## Developer
+
+
+**Kalamuddin Khan**
+
+Computer Engineering Student
 
 ## Note
 
