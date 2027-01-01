@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PricePredict — House Price Prediction</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Material Icons -->
+    <link
+        href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <a href="#" class="nav-logo" id="nav-logo">
+    <img src="assets/logo.png" alt="House Price Prediction Logo" class="nav-logo-img">
+</a>
+        <div class="nav-links" id="nav-links">
+
+            <a
+                href="#dashboard"
+                class="nav-link active"
+                data-page="dashboard"
+            >
+                <span class="material-icons-round">home</span>
+                Dashboard
+            </a>
+
+            <a
+                href="#prediction"
+                class="nav-link"
+                data-page="prediction"
+            >
+                <span class="material-icons-round">bar_chart</span>
+                Prediction
+            </a>
+
+            <a
+                href="#about"
+                class="nav-link"
+                data-page="about"
+            >
+                <span class="material-icons-round">info</span>
+                About
+            </a>
+
+        </div>
+
+        <button
+            class="nav-hamburger"
+            id="nav-hamburger"
+            aria-label="Open navigation"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</nav>
+
+
+<main>
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section id="dashboard" class="page-section active-page">
+
+    <div class="hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <span class="hero-dot"></span>
+                Valuation workspace
+            </div>
+
+            <div class="hero-small-title">
+                A CLEARER VIEW OF VALUE
+            </div>
+
+            <h1>
+                Know what your<br>
+                home is worth.
+            </h1>
+
+            <p>
+                A considered estimate, built from the details that move a
+                property's value — not a generic questionnaire.
+            </p>
+
+            <button
+                class="primary-btn"
+                id="start-prediction"
+            >
+                Start Prediction
+                <span class="material-icons-round">arrow_forward</span>
+            </button>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>12</strong>
+                    <span>property signals</span>
+                </div>
+
+                <div>
+                    <strong>ML</strong>
+                    <span>powered engine</span>
+                </div>
+
+                <div>
+                    <strong>Fast</strong>
+                    <span>instant estimate</span>
+                </div>
+
+                <div>
+                    <strong>High</strong>
+                    <span>accuracy</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Small information cards -->
+
+    <div class="dashboard-grid">
+
+        <div class="info-card">
+
+            <span class="section-number">01 / PROPERTY VALUE</span>
+
+            <h2>
+                A sharper first step in a big decision.
+            </h2>
+
+            <p>
+                PricePredict is a machine learning workspace that turns
+                the details of a property into a useful, understandable
+                estimate.
+            </p>
+
+        </div>
+
+
+        <div class="how-card">
+
+            <span class="section-number">HOW IT WORKS</span>
+
+            <div class="how-item">
+
+                <span class="how-number">01</span>
+
+                <div>
+                    <h3>Enter property details</h3>
+                    <p>
+                        Share the essentials: size, age, rooms,
+                        quality and practical features.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="how-item">
+
+                <span class="how-number">02</span>
+
+                <div>
+                    <h3>Submit your information</h3>
+                    <p>
+                        One click sends the complete profile through
+                        the prediction workflow.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="how-item">
+
+                <span class="how-number">03</span>
+
+                <div>
+                    <h3>Get an estimated price</h3>
+                    <p>
+                        Review a clear result and use it to guide
+                        your next conversation.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PREDICTION
+===================================================== -->
+
+<section id="prediction" class="page-section">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="section-number">
+                01 / PROPERTY PROFILE
+            </span>
+
+            <h1>
+                Tell us about the home.
+            </h1>
+
+            <p>
+                Twelve signals are enough to create a useful starting point.
+                Adjust anything that feels different.
+            </p>
+
+        </div>
+
+        <span class="editable-badge">
+            All fields are editable
+        </span>
+
+    </div>
+
+
+    <div class="prediction-card">
+
+        <!-- Overall Quality -->
+
+        <div class="quality-box">
+
+            <div class="quality-header">
+
+                <div>
+                    <span>Overall quality</span>
+                    <small>
+                        The home's overall material and finish
+                    </small>
+                </div>
+
+                <div class="quality-value">
+                    <strong id="quality-display">5</strong>
+                    <span>/ 10</span>
+                </div>
+
+            </div>
+
+            <input
+                type="range"
+                id="OverallQual"
+                min="1"
+                max="10"
+                value="5"
+            >
+
+            <div class="range-labels">
+                <span>1 · Needs work</span>
+                <span>10 · Exceptional</span>
+            </div>
+
+        </div>
+
+
+        <!-- Form -->
+
+        <form id="prediction-form">
+
+            <div class="form-grid">
+
+
+                <!-- GrLivArea -->
+
+                <div class="input-group">
+
+                    <label for="GrLivArea">
+                        Ground living area
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="GrLivArea"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="GrLivArea"
+                            value="1500"
+                            min="1"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="GrLivArea"
+                        >+</button>
+
+                    </div>
+
+                    <small>sq ft</small>
+
+                </div>
+
+
+                <!-- FullBath -->
+
+                <div class="input-group">
+
+                    <label for="FullBath">
+                        Full bathrooms
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="FullBath"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="FullBath"
+                            value="2"
+                            min="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="FullBath"
+                        >+</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- YearBuilt -->
+
+                <div class="input-group">
+
+                    <label for="YearBuilt">
+                        Year built
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="YearBuilt"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="YearBuilt"
+                            value="2000"
+                            min="1800"
+                            max="2026"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="YearBuilt"
+                        >+</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- First Floor -->
+
+                <div class="input-group">
+
+                    <label for="FirstFloorArea">
+                        First floor area
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="FirstFloorArea"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="FirstFloorArea"
+                            value="1000"
+                            min="1"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="FirstFloorArea"
+                        >+</button>
+
+                    </div>
+
+                    <small>sq ft</small>
+
+                </div>
+
+
+                <!-- Half Bath -->
+
+                <div class="input-group">
+
+                    <label for="HalfBath">
+                        Half bathrooms
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="HalfBath"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="HalfBath"
+                            value="1"
+                            min="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="HalfBath"
+                        >+</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Year Remodel -->
+
+                <div class="input-group">
+
+                    <label for="YearRemodAdd">
+                        Year remodeled
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="YearRemodAdd"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="YearRemodAdd"
+                            value="2000"
+                            min="1800"
+                            max="2026"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="YearRemodAdd"
+                        >+</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Garage -->
+
+                <div class="input-group">
+
+                    <label for="GarageArea">
+                        Garage area
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="GarageArea"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="GarageArea"
+                            value="400"
+                            min="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="GarageArea"
+                        >+</button>
+
+                    </div>
+
+                    <small>sq ft</small>
+
+                </div>
+
+
+                <!-- Bedrooms -->
+
+                <div class="input-group">
+
+                    <label for="BedroomAbvGr">
+                        Bedrooms above ground
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="BedroomAbvGr"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="BedroomAbvGr"
+                            value="3"
+                            min="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="BedroomAbvGr"
+                        >+</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Basement -->
+
+                <div class="input-group">
+
+                    <label for="TotalBsmtSF">
+                        Total basement area
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="TotalBsmtSF"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="TotalBsmtSF"
+                            value="1000"
+                            min="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="TotalBsmtSF"
+                        >+</button>
+
+                    </div>
+
+                    <small>sq ft</small>
+
+                </div>
+
+
+                <!-- Garage Cars -->
+
+                <div class="input-group">
+
+                    <label for="GarageCars">
+                        Garage cars
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="GarageCars"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="GarageCars"
+                            value="2"
+                            min="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="GarageCars"
+                        >+</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Total Rooms -->
+
+                <div class="input-group">
+
+                    <label for="TotRmsAbvGrd">
+                        Total rooms above ground
+                    </label>
+
+                    <div class="number-control">
+
+                        <button
+                            type="button"
+                            class="minus-btn"
+                            data-target="TotRmsAbvGrd"
+                        >−</button>
+
+                        <input
+                            type="number"
+                            id="TotRmsAbvGrd"
+                            value="6"
+                            min="0"
+                        >
+
+                        <button
+                            type="button"
+                            class="plus-btn"
+                            data-target="TotRmsAbvGrd"
+                        >+</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="predict-btn"
+                id="predict-btn"
+            >
+
+                <span class="material-icons-round">
+                    query_stats
+                </span>
+
+                Predict House Price
+
+                <span class="material-icons-round">
+                    arrow_forward
+                </span>
+
+            </button>
+
+        </form>
+
+
+        <!-- Result -->
+
+        <div
+            class="prediction-result"
+            id="prediction-result"
+        >
+
+            <span class="result-label">
+                ESTIMATED PROPERTY VALUE
+            </span>
+
+            <div
+                class="result-price"
+                id="result-price"
+            >
+                —
+            </div>
+
+            <p id="result-message">
+                Submit the property details to generate an estimate.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about" class="page-section">
+
+    <div class="about-grid">
+
+        <div>
+
+            <span class="section-number">
+                02 / THE THINKING
+            </span>
+
+            <h1>
+                A sharper first step
+                in a big decision.
+            </h1>
+
+            <p>
+                PricePredict is a machine learning workspace that turns
+                the details of a property into a useful, understandable
+                estimate — without making you wade through a generic form.
+            </p>
+
+
+            <div class="note-card">
+
+                <strong>
+                    A note on estimates
+                </strong>
+
+                <p>
+                    The predicted price is an estimate generated by a
+                    machine learning model and may differ from the actual
+                    market price. Use it as a confident starting point,
+                    not a final appraisal.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <h2 class="how-title">
+                How it works
+            </h2>
+
+
+            <div class="about-step">
+
+                <span>01</span>
+
+                <div>
+                    <strong>Enter property details</strong>
+
+                    <p>
+                        Share the essentials: size, age, rooms,
+                        quality and practical features.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="about-step">
+
+                <span>02</span>
+
+                <div>
+                    <strong>Submit your information</strong>
+
+                    <p>
+                        One click sends the complete profile through
+                        the prediction workflow.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="about-step">
+
+                <span>03</span>
+
+                <div>
+                    <strong>Get an estimated price</strong>
+
+                    <p>
+                        Review a clear result and use it to guide
+                        your next conversation.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    © 2026 PricePredict — House Price Prediction Application
+</footer>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
